@@ -1,0 +1,51 @@
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bs-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.tarefa {
+    transition: box-shadow .15s, transform .15s;
+}
+
+.tarefa:hover {
+    box-shadow: var(--bs-box-shadow) !important;
+}
+
+.feita {
+    text-decoration: line-through;
+    color: var(--bs-secondary-color);
+}
+
+@media (hover: hover) {
+    .tarefa .acoes {
+        opacity: 0;
+        transition: opacity .15s;
+    }
+    .tarefa:hover .acoes,
+    .tarefa:focus-within .acoes {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 576px) {
+    .tarefa {
+        flex-wrap: wrap;
+    }
+    .tarefa > span,
+    .tarefa > input.form-control {
+        flex-basis: calc(100% - 3rem);
+    }
+    .controles {
+        width: 100%;
+        padding-left: 2rem;
+    }
+    .controles .acoes {
+        margin-left: auto;
+    }
+}
